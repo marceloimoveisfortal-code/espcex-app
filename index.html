@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Painel de acompanhamento da 2ª etapa do concurso da EsPCEx com controle de datas, validades de exames e alertas de prazo." />
-  <title>EsPCEx 2ª Etapa — Datas, Validades e Alertas</title>
+  <meta name="description" content="Painel de acompanhamento da 2ª etapa do concurso da EsPCEx com contador regressivo até apresentação e matrícula, datas, validades e alertas." />
+  <title>EsPCEx 2ª Etapa — Contador Regressivo e Prazos</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -69,6 +69,77 @@
       max-width: 980px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .countdown-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .countdown-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .countdown-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .countdown-days {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-top: 0.25rem;
+    }
+
+    .countdown-days.urgent { color: var(--warn); }
+    .countdown-days.expired { color: #fca5a5; }
+    .countdown-days.neutral { color: var(--muted); font-size: 1.25rem; }
+
+    .countdown-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .countdown-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .countdown-input-wrap label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .countdown-input-wrap input[type="date"] {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.85rem;
     }
 
     .summary-grid {
@@ -349,6 +420,38 @@
   </header>
 
   <main>
+    <section class="countdown-grid" aria-label="Contadores regressivos">
+      <div class="countdown-card">
+        <div class="countdown-top">
+          <div>
+            <div class="countdown-label">Apresentação (2ª Etapa)</div>
+            <div class="countdown-days neutral" id="cd-apresentacao-days">Definir data</div>
+            <div class="countdown-sub" id="cd-apresentacao-sub">Escolha a data prevista de apresentação</div>
+          </div>
+          <span class="badge badge-info" id="cd-apresentacao-badge">Sem data</span>
+        </div>
+        <div class="countdown-input-wrap">
+          <label for="date-apresentacao">Data de apresentação</label>
+          <input type="date" id="date-apresentacao" />
+        </div>
+      </div>
+
+      <div class="countdown-card">
+        <div class="countdown-top">
+          <div>
+            <div class="countdown-label">Matrícula na EsPCEx</div>
+            <div class="countdown-days neutral" id="cd-matricula-days">Definir data</div>
+            <div class="countdown-sub" id="cd-matricula-sub">Escolha a data prevista de matrícula</div>
+          </div>
+          <span class="badge badge-info" id="cd-matricula-badge">Sem data</span>
+        </div>
+        <div class="countdown-input-wrap">
+          <label for="date-matricula">Data de matrícula</label>
+          <input type="date" id="date-matricula" />
+        </div>
+      </div>
+    </section>
+
     <section class="summary-grid">
       <div class="kpi">
         <span>Progresso Geral</span>
@@ -403,4 +506,20 @@
       <p class="panel-desc">Acompanhe suas marcas nos testes e os prazos de preparação e apresentação.</p>
       <div class="eaf-grid">
         <div class="eaf-card">
-          <label for="eaf-corrida">Corrida 12 min
+          <label for="eaf-corrida">Corrida 12 min (metros)</label>
+          <input type="number" id="eaf-corrida" placeholder="Ex: 2500" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-barra">Barra fixa (repetições)</label>
+          <input type="number" id="eaf-barra" placeholder="Ex: 6" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-flexao">Flexão de braços (repetições)</label>
+          <input type="number" id="eaf-flexao" placeholder="Ex: 30" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-abdominal">Abdominal supra (repetições)</label>
+          <input type="number" id="eaf-abdominal" placeholder="Ex: 40" />
+        </div>
+      </div>
+      <div id="list-eaf" style
