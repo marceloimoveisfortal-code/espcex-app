@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Painel de acompanhamento da 2ª etapa do concurso da EsPCEx com contador regressivo até apresentação e matrícula, datas, validades e alertas." />
-  <title>EsPCEx 2ª Etapa — Contador Regressivo e Prazos</title>
+  <meta name="description" content="Painel de acompanhamento da 2ª etapa do concurso da EsPCEx com contador regressivo, datas, validades, alertas e backup em JSON." />
+  <title>EsPCEx 2ª Etapa — Backup JSON, Contadores e Prazos</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -49,6 +49,13 @@
       gap: 0.75rem;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
     .brand {
       font-weight: 700;
       font-size: 1.1rem;
@@ -65,10 +72,59 @@
       font-weight: 600;
     }
 
+    .backup-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: #263349;
+    }
+
     main {
       max-width: 980px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .toast {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .toast.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+
+    .toast.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fecaca;
     }
 
     .countdown-grid {
@@ -171,355 +227,3 @@
     .alert-banner {
       display: none;
       background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      border-radius: 0.75rem;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.9rem;
-    }
-
-    .alert-banner.danger {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #fecaca;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.25rem;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.55rem 0.95rem;
-      border-radius: 0.5rem;
-      cursor: pointer;
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-dark);
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .panel {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 1.25rem;
-    }
-
-    .panel.active { display: block; }
-
-    .panel h2 {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .panel-desc {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .item-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.85rem;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .item-row.alert-expired { border-color: rgba(239, 68, 68, 0.7); }
-    .item-row.alert-soon { border-color: rgba(245, 158, 11, 0.7); }
-
-    .item-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      flex: 1;
-    }
-
-    .item-left input[type="checkbox"] {
-      margin-top: 0.25rem;
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .item-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .item-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .item-dates-edit {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
-
-    .item-dates-edit label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .item-dates-edit input[type="date"] {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 0.35rem;
-      padding: 0.25rem 0.4rem;
-      font-size: 0.78rem;
-    }
-
-    .item-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.4rem;
-    }
-
-    .badge {
-      font-size: 0.75rem;
-      padding: 0.22rem 0.55rem;
-      border-radius: 0.35rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .badge-ok { background: rgba(34, 197, 94, 0.15); color: var(--accent); }
-    .badge-info { background: rgba(56, 189, 248, 0.15); color: var(--info); }
-    .badge-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
-    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-
-    .btn-delete {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 0.35rem;
-      padding: 0.2rem 0.45rem;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
-    .btn-delete:hover {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.5);
-    }
-
-    .add-form {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-
-    @media (max-width: 720px) {
-      .add-form {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .add-form input,
-    .add-form select {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 0.6rem 0.7rem;
-      font-size: 0.88rem;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .form-field span {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-dark);
-      border: none;
-      border-radius: 0.5rem;
-      padding: 0.65rem 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      align-self: end;
-    }
-
-    .eaf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .eaf-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 0.9rem;
-    }
-
-    .eaf-card label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-    }
-
-    .eaf-card input {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 0.4rem;
-      padding: 0.45rem 0.6rem;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">EsPCEx • 2ª Etapa</div>
-      <span class="status-pill" id="overall-status">Convocado — Em andamento</span>
-    </div>
-  </header>
-
-  <main>
-    <section class="countdown-grid" aria-label="Contadores regressivos">
-      <div class="countdown-card">
-        <div class="countdown-top">
-          <div>
-            <div class="countdown-label">Apresentação (2ª Etapa)</div>
-            <div class="countdown-days neutral" id="cd-apresentacao-days">Definir data</div>
-            <div class="countdown-sub" id="cd-apresentacao-sub">Escolha a data prevista de apresentação</div>
-          </div>
-          <span class="badge badge-info" id="cd-apresentacao-badge">Sem data</span>
-        </div>
-        <div class="countdown-input-wrap">
-          <label for="date-apresentacao">Data de apresentação</label>
-          <input type="date" id="date-apresentacao" />
-        </div>
-      </div>
-
-      <div class="countdown-card">
-        <div class="countdown-top">
-          <div>
-            <div class="countdown-label">Matrícula na EsPCEx</div>
-            <div class="countdown-days neutral" id="cd-matricula-days">Definir data</div>
-            <div class="countdown-sub" id="cd-matricula-sub">Escolha a data prevista de matrícula</div>
-          </div>
-          <span class="badge badge-info" id="cd-matricula-badge">Sem data</span>
-        </div>
-        <div class="countdown-input-wrap">
-          <label for="date-matricula">Data de matrícula</label>
-          <input type="date" id="date-matricula" />
-        </div>
-      </div>
-    </section>
-
-    <section class="summary-grid">
-      <div class="kpi">
-        <span>Progresso Geral</span>
-        <strong id="kpi-progress">0%</strong>
-      </div>
-      <div class="kpi">
-        <span>Itens Concluídos</span>
-        <strong id="kpi-done">0 / 0</strong>
-      </div>
-      <div class="kpi">
-        <span>Alertas de Prazo</span>
-        <strong id="kpi-alerts">0</strong>
-      </div>
-      <div class="kpi">
-        <span>Fase Atual</span>
-        <strong id="kpi-phase">Inspeção de Saúde</strong>
-      </div>
-    </section>
-
-    <div class="alert-banner" id="alert-banner" role="alert"></div>
-
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="saude">1. Inspeção de Saúde</button>
-      <button class="tab-btn" data-tab="eaf">2. Exame Físico (EAF)</button>
-      <button class="tab-btn" data-tab="psico">3. Avaliação Psicológica</button>
-      <button class="tab-btn" data-tab="docs">4. Documentação & Matrícula</button>
-    </div>
-
-    <section class="panel active" id="panel-saude">
-      <h2>Inspeção de Saúde (IS)</h2>
-      <p class="panel-desc">Registre a data de realização/coleta e a validade de cada exame ou tarefa para receber alertas antes de vencer.</p>
-      <div id="list-saude"></div>
-      <form class="add-form" data-phase="saude">
-        <div class="form-field">
-          <span>Exame ou tarefa</span>
-          <input type="text" placeholder="Ex: Hemograma / Raio-X / ECG" required />
-        </div>
-        <div class="form-field">
-          <span>Data realização</span>
-          <input type="date" class="input-date" />
-        </div>
-        <div class="form-field">
-          <span>Validade / Prazo</span>
-          <input type="date" class="input-expiry" />
-        </div>
-        <button class="btn-primary" type="submit">Adicionar</button>
-      </form>
-    </section>
-
-    <section class="panel" id="panel-eaf">
-      <h2>Exame de Aptidão Física (EAF)</h2>
-      <p class="panel-desc">Acompanhe suas marcas nos testes e os prazos de preparação e apresentação.</p>
-      <div class="eaf-grid">
-        <div class="eaf-card">
-          <label for="eaf-corrida">Corrida 12 min (metros)</label>
-          <input type="number" id="eaf-corrida" placeholder="Ex: 2500" />
-        </div>
-        <div class="eaf-card">
-          <label for="eaf-barra">Barra fixa (repetições)</label>
-          <input type="number" id="eaf-barra" placeholder="Ex: 6" />
-        </div>
-        <div class="eaf-card">
-          <label for="eaf-flexao">Flexão de braços (repetições)</label>
-          <input type="number" id="eaf-flexao" placeholder="Ex: 30" />
-        </div>
-        <div class="eaf-card">
-          <label for="eaf-abdominal">Abdominal supra (repetições)</label>
-          <input type="number" id="eaf-abdominal" placeholder="Ex: 40" />
-        </div>
-      </div>
-      <div id="list-eaf" style
