@@ -1,125 +1,246 @@
-html
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#121712" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="EsPCEx 2ª Etapa" />
-  <meta name="application-name" content="EsPCEx 2ª Etapa" />
-  <meta name="description" content="App PWA de acompanhamento da 2ª Etapa do Concurso de Admissão EsPCEx 2026/27 (Edital Nº 01/26)." />
-  <link id="pwa-manifest-link" rel="manifest" href="" />
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
-  <title>EsPCEx 2026/27 — App 2ª Etapa</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            olive: {
-              50: '#f4f6f0',
-              100: '#e5eadc',
-              200: '#cdd7bd',
-              300: '#aebd95',
-              400: '#8ea26e',
-              500: '#6f854f',
-              600: '#55683c',
-              700: '#425130',
-              800: '#364229',
-              900: '#2d3723',
-              950: '#161c11',
-            },
-            tactical: {
-              bg: '#0f130f',
-              card: '#171d17',
-              cardHover: '#1e261e',
-              border: '#2c382c',
-              gold: '#eab308',
-              amber: '#f59e0b',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plataforma de estudos, simulados e acompanhamento para o concurso da EsPCEx." />
+  <title>EsPCEx App — Preparação e Simulados</title>
   <style>
-    /* Estilização personalizada complementar para barra de rolagem, safe-areas mobile e transições */
-    html, body {
-      overscroll-behavior-y: contain;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg-primary: #0f172a;
+      --bg-card: #1e293b;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    ::-webkit-scrollbar-track {
-      background: rgba(20, 26, 20, 0.4);
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #425130;
-      border-radius: 9999px;
+
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #052e16;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    #quiz-box {
       display: none;
+      margin-top: 2rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1rem;
     }
-    .bottom-nav-active {
-      color: #eab308;
+
+    .option-btn {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s;
     }
-    .bottom-nav-active .nav-icon-wrap {
-      background: linear-gradient(135deg, #425130 0%, #2d3723 100%);
-      border-color: #eab308;
-      color: #fef08a;
-      transform: translateY(-2px);
+
+    .option-btn:hover {
+      border-color: var(--accent);
     }
-    .safe-pt {
-      padding-top: max(0.75rem, env(safe-area-inset-top));
+
+    #feedback {
+      margin-top: 1rem;
+      font-weight: 600;
     }
-    .safe-pb {
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-    }
-    .pulse-dot {
-      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-    }
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(234, 179, 8, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 dark:bg-tactical-bg dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden">
+<body>
+  <header>
+    <div class="logo">EsPCEx APP</div>
+    <nav>
+      <a href="#materias">Matérias</a>
+      <a href="#simulados">Simulados</a>
+      <a href="#cronograma">Cronograma</a>
+    </nav>
+  </header>
 
-  <!-- Toast / Notificação Flutuante (Acima da Bottom Nav no Mobile) -->
-  <div id="toast-container" class="fixed bottom-24 md:bottom-6 right-4 left-4 sm:left-auto sm:right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <main>
+    <section class="hero">
+      <h1>Rumo à Escola Preparatória de Cadetes do Exército</h1>
+      <p>Organize seus estudos, resolva questões comentadas e acompanhe seu desempenho nas disciplinas do concurso.</p>
+      <button class="btn" id="start-quiz-btn">Testar Questão Rápida</button>
+    </section>
 
-  <!-- Modal de Instalação PWA (Android & iOS) -->
-  <div id="install-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-    <div class="bg-white dark:bg-tactical-card border-t sm:border border-slate-300 dark:border-tactical-border rounded-t-3xl sm:rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-olive-800 border border-amber-500/60 flex items-center justify-center text-amber-400 font-bold">
-            📲
-          </div>
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Instalar App no Celular</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Acesso rápido na tela inicial e uso offline</p>
-          </div>
-        </d
+    <section id="quiz-box" aria-live="polite">
+      <h3>Questão Exemplo — Matemática</h3>
+      <p style="margin-top: 0.5rem;">Se $\log_2(x - 1) = 3$, qual é o valor de $x$?</p>
+      <div class="options">
+        <button class="option-btn" data-correct="false">A) 7</button>
+        <button class="option-btn" data-correct="false">B) 8</button>
+        <button class="option-btn" data-correct="true">C) 9</button>
+        <button class="option-btn" data-correct="false">D) 10</button>
+      </div>
+      <div id="feedback"></div>
+    </section>
+
+    <section class="grid" id="materias" style="margin-top: 2rem;">
+      <article class="card">
+        <h2>1º Dia de Prova</h2>
+        <p>Português, Redação, Física e Química. Foco em interpretação textual, normas gramaticais e resolução de problemas exatos.</p>
+      </article>
+      <article class="card">
+        <h2>2º Dia de Prova</h2>
+        <p>Matemática, Geografia, História e Inglês. Treinamento intensivo com questões no padrão da banca militar.</p>
+      </article>
+      <article class="card">
+        <h2>Desempenho</h2>
+        <p>Monitore sua taxa de acertos por disciplina e identifique os tópicos prioritários para revisão.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 EsPCEx App — Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const startBtn = document.getElementById('start-quiz-btn');
+    const quizBox = document.getElementById('quiz-box');
+    const feedback = document.getElementById('feedback');
+    const optionBtns = document.querySelectorAll('.option-btn');
+
+    startBtn.addEventListener('click', () => {
+      quizBox.style.display = quizBox.style.display === 'block' ? 'none' : 'block';
+    });
+
+    optionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isCorrect = btn.dataset.correct === 'true';
+        if (isCorrect) {
+          feedback.textContent = 'Correto! 2³ = 8, logo x - 1 = 8 → x = 9.';
+          feedback.style.color = '#22c55e';
+        } else {
+          feedback.textContent = 'Incorreto. Lembre-se da definição de logaritmo: x - 1 = 2³.';
+          feedback.style.color = '#ef4444';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
