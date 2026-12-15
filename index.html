@@ -581,4 +581,988 @@
         <span>Fase Atual</span>
         <strong id="kpi-phase">Inspeção de Saúde</strong>
       </div>
-    </
+    </section>
+
+    <div class="alert-banner" id="alert-banner" role="alert"></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="saude">1. Inspeção de Saúde</button>
+      <button class="tab-btn" data-tab="eaf">2. Exame Físico (EAF)</button>
+      <button class="tab-btn" data-tab="psico">3. Avaliação Psicológica</button>
+      <button class="tab-btn" data-tab="docs">4. Documentos, Matrícula & Enxoval</button>
+    </div>
+
+    <!-- FASE 1: INSPEÇÃO DE SAÚDE -->
+    <section class="panel active" id="panel-saude">
+      <div class="panel-header">
+        <h2>Inspeção de Saúde (IS) — Exames e Validades do Edital</h2>
+      </div>
+      <p class="panel-desc">Selecione um exame do catálogo do edital ou digite um novo e informe a <strong>Data realização</strong>: a <strong>Validade</strong> é calculada automaticamente (180d, 90d ou 15d).</p>
+
+      <div class="filter-row" aria-label="Filtro feminino">
+        <span style="font-size: 0.8rem; color: var(--muted);">Exames exclusivos sexo feminino:</span>
+        <button type="button" class="filter-btn active" id="btn-toggle-female">Mostrar</button>
+      </div>
+
+      <div id="list-saude"></div>
+
+      <form class="add-form" data-phase="saude">
+        <div class="form-field">
+          <span>Catálogo do Edital (opcional)</span>
+          <select class="catalog-select">
+            <option value="">-- Personalizado / Digitar --</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <span>Exame ou tarefa</span>
+          <input type="text" class="input-text" placeholder="Nome do exame ou exigência" required />
+        </div>
+        <div class="form-field">
+          <span>Regra de validade</span>
+          <select class="input-rule">
+            <option value="90">90 dias (padrão exames)</option>
+            <option value="180">180 dias (RX/Ergom/EEG/Pano/Audio)</option>
+            <option value="15">15 dias (β-HCG)</option>
+            <option value="0">Sem validade automática</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <span>Data realização</span>
+          <input type="date" class="input-date" />
+        </div>
+        <div class="form-field">
+          <span>Validade (auto)</span>
+          <input type="date" class="input-expiry" />
+        </div>
+        <button class="btn-primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <!-- FASE 2: EAF -->
+    <section class="panel" id="panel-eaf">
+      <h2>Exame de Aptidão Física (EAF)</h2>
+      <p class="panel-desc">Acompanhe suas marcas nos testes e as exigências operacionais/logísticas do EAF na 2ª etapa.</p>
+      <div class="eaf-grid">
+        <div class="eaf-card">
+          <label for="eaf-corrida">Corrida 12 min (metros)</label>
+          <input type="number" id="eaf-corrida" placeholder="Ex: 2500" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-barra">Barra fixa (repetições)</label>
+          <input type="number" id="eaf-barra" placeholder="Ex: 6" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-flexao">Flexão de braços (repetições)</label>
+          <input type="number" id="eaf-flexao" placeholder="Ex: 30" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-abdominal">Abdominal supra (repetições)</label>
+          <input type="number" id="eaf-abdominal" placeholder="Ex: 40" />
+        </div>
+      </div>
+      <div id="list-eaf" style="margin-top: 1rem;"></div>
+      <form class="add-form" data-phase="eaf">
+        <div class="form-field">
+          <span>Catálogo do EAF</span>
+          <select class="catalog-select">
+            <option value="">-- Personalizado --</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <span>Meta ou tarefa do EAF</span>
+          <input type="text" class="input-text" placeholder="Ex: Simulado de barra fixa" required />
+        </div>
+        <div class="form-field">
+          <span>Prazo automático</span>
+          <select class="input-rule">
+            <option value="0">Sem validade automática</option>
+            <option value="15">+15 dias</option>
+            <option value="30">+30 dias</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <span>Data referência</span>
+          <input type="date" class="input-date" />
+        </div>
+        <div class="form-field">
+          <span>Prazo limite</span>
+          <input type="date" class="input-expiry" />
+        </div>
+        <button class="btn-primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <!-- FASE 3: AVALIAÇÃO PSICOLÓGICA -->
+    <section class="panel" id="panel-psico">
+      <h2>Avaliação Psicológica e Etapas Complementares</h2>
+      <p class="panel-desc">Acompanhe a preparação para a Avaliação Psicológica e demais procedimentos da 2ª etapa.</p>
+      <div id="list-psico"></div>
+      <form class="add-form" data-phase="psico">
+        <div class="form-field">
+          <span>Catálogo Psicológico</span>
+          <select class="catalog-select">
+            <option value="">-- Personalizado --</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <span>Tarefa ou etapa</span>
+          <input type="text" class="input-text" placeholder="Ex: Revisar orientações da etapa" required />
+        </div>
+        <div class="form-field">
+          <span>Prazo automático</span>
+          <select class="input-rule">
+            <option value="0">Sem validade automática</option>
+            <option value="15">+15 dias</option>
+            <option value="30">+30 dias</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <span>Data referência</span>
+          <input type="date" class="input-date" />
+        </div>
+        <div class="form-field">
+          <span>Prazo limite</span>
+          <input type="date" class="input-expiry" />
+        </div>
+        <button class="btn-primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <!-- FASE 4: DOCUMENTAÇÃO, MATRÍCULA E ENXOVAL -->
+    <section class="panel" id="panel-docs">
+      <h2>Comprovação de Requisitos, Matrícula e Enxoval</h2>
+      <p class="panel-desc">Documentos exigidos para comprovação de requisitos/matrícula e itens básicos de apresentação e enxoval (Edital e Manual).</p>
+      <div id="list-docs"></div>
+      <form class="add-form" data-phase="docs">
+        <div class="form-field">
+          <span>Catálogo Docs / Enxoval</span>
+          <select class="catalog-select">
+            <option value="">-- Personalizado --</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <span>Documento ou item</span>
+          <input type="text" class="input-text" placeholder="Ex: Certidão negativa / Enxoval" required />
+        </div>
+        <div class="form-field">
+          <span>Validade / Prazo</span>
+          <select class="input-rule">
+            <option value="0">Sem validade automática</option>
+            <option value="30">+30 dias</option>
+            <option value="90">+90 dias</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <span>Data emissão</span>
+          <input type="date" class="input-date" />
+        </div>
+        <div class="form-field">
+          <span>Validade / Prazo</span>
+          <input type="date" class="input-expiry" />
+        </div>
+        <button class="btn-primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'espcex_segunda_etapa_edital_v1';
+    const SOON_DAYS = 7;
+
+    // Catálogo estruturado conforme Edital / Manual do Candidato EsPCEx e orientações de apresentação/enxoval
+    const EDITAL_CATALOG = {
+      saude: [
+        {
+          id: 'is-ident',
+          text: 'Documento de identificação, Autorização da IS (se menor) e Caderneta de Vacinação',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Levar documento de identidade, caderneta de vacinação e autorização conforme modelo do Manual.'
+        },
+        {
+          id: 'is-rx-torax',
+          text: 'Radiografia dos campos pleuropulmonares com laudo (PA e Perfil)',
+          ruleDays: 180,
+          femaleOnly: false,
+          note: 'Validade de até 180 dias anteriores ao 1º dia da IS, realizada em 2 incidências (PA e Perfil).'
+        },
+        {
+          id: 'is-ergo',
+          text: 'Teste ergométrico com laudo',
+          ruleDays: 180,
+          femaleOnly: false,
+          note: 'Validade de até 180 dias anteriores ao 1º dia da IS, acompanhado de laudo médico.'
+        },
+        {
+          id: 'is-eeg',
+          text: 'Eletroencefalograma em vigília com laudo',
+          ruleDays: 180,
+          femaleOnly: false,
+          note: 'Validade de até 180 dias anteriores ao 1º dia da IS (de preferência com mapeamento).'
+        },
+        {
+          id: 'is-pano-odonto',
+          text: 'Radiografia panorâmica das arcadas dentárias com laudo',
+          ruleDays: 180,
+          femaleOnly: false,
+          note: 'Validade de até 180 dias anteriores ao 1º dia da IS.'
+        },
+        {
+          id: 'is-audio',
+          text: 'Audiometria tonal e vocal com laudo',
+          ruleDays: 180,
+          femaleOnly: false,
+          note: 'Validade de até 180 dias anteriores ao 1º dia da IS.'
+        },
+        {
+          id: 'is-sorologias',
+          text: 'Sorologia para Lues (VDRL) e HIV (Anti-HIV)',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS.'
+        },
+        {
+          id: 'is-chagas',
+          text: 'Exame de detecção de Doença de Chagas (hemoaglutinação, IFI, ELISA ou Machado-Guerreiro)',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS, especificando o método exigido.'
+        },
+        {
+          id: 'is-sangue',
+          text: 'Hemograma completo, tipagem sanguínea, RH, lipidograma, ácido úrico, TSH, T4, TGO/TGP e coagulograma',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS.'
+        },
+        {
+          id: 'is-fezes-urina',
+          text: 'Parasitologia de fezes e Sumário de urina (EAS / Urina Tipo I)',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS.'
+        },
+        {
+          id: 'is-hep',
+          text: 'Sorologia para Hepatite B (HBsAg, Anti-HBc IgG e IgM) e Hepatite C (Anti-HCV)',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS.'
+        },
+        {
+          id: 'is-oftalmo',
+          text: 'Exame oftalmológico com laudo (motilidade, acuidade visual, fundoscopia, tonometria e teste de Ishihara)',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS; relatar eventuais déficits de cores no Ishihara.'
+        },
+        {
+          id: 'is-glic-renal',
+          text: 'Glicemia em jejum, Ureia e Creatinina',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS.'
+        },
+        {
+          id: 'is-coluna',
+          text: 'Radiografia panorâmica de coluna vertebral (cervical, torácica e lombar — AP e Perfil, em pé e descalço)',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS. Laudo deve conter ângulos de Cobb e Ferguson até 1ª vértebra sacral.'
+        },
+        {
+          id: 'is-toxico',
+          text: 'Exame toxicológico em matriz biológica (queratina, cabelo ou pelo — janela mínima 90 dias)',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Deve apresentar resultado negativo para período superior a 30 dias e inferior a 90 dias, conforme edital.'
+        },
+        {
+          id: 'is-colpo',
+          text: 'Colpocitologia oncótica (exclusivo para o sexo feminino)',
+          ruleDays: 90,
+          femaleOnly: true,
+          note: 'Validade de até 90 dias anteriores ao 1º dia da IS (sexo feminino).'
+        },
+        {
+          id: 'is-bhcg',
+          text: 'Teste de gravidez β-HCG sanguíneo (exclusivo para o sexo feminino)',
+          ruleDays: 15,
+          femaleOnly: true,
+          note: 'Validade de até 15 dias anteriores ao 1º dia da IS (sexo feminino).'
+        }
+      ],
+      eaf: [
+        {
+          id: 'eaf-doc-traje',
+          text: 'Separar documento de identificação e traje esportivo para os dias de EAF',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Comparecer em todos os dias previstos do EAF; todas as despesas são custeadas pelo candidato.'
+        },
+        {
+          id: 'eaf-corrida-12',
+          text: 'Ajustar ritmo e teste da Corrida de 12 minutos',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Acompanhe sua metragem atual nos campos acima.'
+        },
+        {
+          id: 'eaf-barra-flex-abd',
+          text: 'Treinar Barra fixa, Flexão de braços e Abdominal supra com execução regulamentar',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Evite lesões na reta final antes da apresentação em Campinas-SP.'
+        }
+      ],
+      psico: [
+        {
+          id: 'psico-edital',
+          text: 'Conferir cronograma e orientações da Avaliação Psicológica no Edital',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Etapa eliminatória; realizar apenas após aprovação nas fases anteriores.'
+        },
+        {
+          id: 'psico-descanso',
+          text: 'Manter regularidade de sono, hidratação e atenção durante a 2ª etapa',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Evite desgaste físico/mental excessivo às vésperas da avaliação.'
+        }
+      ],
+      docs: [
+        {
+          id: 'doc-ensino-medio',
+          text: 'Certificado de conclusão do Ensino Médio e Histórico Escolar (original e cópia)',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Obrigatório para comprovação de requisitos e matrícula.'
+        },
+        {
+          id: 'doc-ident-cpf-cert',
+          text: 'Certidão de nascimento, Identidade civil/militar, CPF e Título de Eleitor + quitação eleitoral (se maior de 18 anos)',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Conferir quantidades de cópias exigidas no Edital/Manual.'
+        },
+        {
+          id: 'doc-militar-criminais',
+          text: 'Situação militar (CDI/CAM/Certificado de Reservista/Isenção) e Certidões negativas criminais (TRF, TJ, etc.)',
+          ruleDays: 90,
+          femaleOnly: false,
+          note: 'Verificar validade das certidões e situação em dia com o Serviço Militar.'
+        },
+        {
+          id: 'doc-declaracoes',
+          text: 'Declaração de Idoneidade e declarações exigidas na matrícula (conforme modelo do Manual)',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Incluindo declarações previstas no edital/manual para efetivação da matrícula.'
+        },
+        {
+          id: 'doc-enxoval',
+          text: 'Preparar enxoval básico, itens de higiene, cadeado, roupas civis/esportivas e viagem para Campinas-SP',
+          ruleDays: 0,
+          femaleOnly: false,
+          note: 'Despesas de deslocamento, estadia e enxoval correm por conta do candidato.'
+        }
+      ]
+    };
+
+    function buildDefaultState() {
+      const items = {};
+      ['saude', 'eaf', 'psico', 'docs'].forEach((phase) => {
+        items[phase] = EDITAL_CATALOG[phase].map((entry) => ({
+          id: entry.id,
+          text: entry.text,
+          done: false,
+          date: '',
+          expiry: '',
+          ruleDays: entry.ruleDays || 0,
+          femaleOnly: Boolean(entry.femaleOnly),
+          note: entry.note || ''
+        }));
+      });
+
+      return {
+        showFemaleItems: true,
+        milestones: {
+          apresentacao: '',
+          matricula: ''
+        },
+        items,
+        eafMetrics: {
+          corrida: '',
+          barra: '',
+          flexao: '',
+          abdominal: ''
+        }
+      };
+    }
+
+    function addDaysISO(isoDate, daysToAdd) {
+      const days = Number(daysToAdd);
+      if (!isoDate || !days || days <= 0) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      if (!y || !m || !d) return '';
+      const dt = new Date(Date.UTC(y, m - 1, d + days));
+      const yy = dt.getUTCFullYear();
+      const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getUTCDate()).padStart(2, '0');
+      return `${yy}-${mm}-${dd}`;
+    }
+
+    function sanitizeState(raw) {
+      if (!raw || typeof raw !== 'object' || !raw.items || typeof raw.items !== 'object') {
+        return null;
+      }
+      const fallback = buildDefaultState();
+      const cleanItems = {};
+
+      ['saude', 'eaf', 'psico', 'docs'].forEach((phase) => {
+        const list = Array.isArray(raw.items[phase]) ? raw.items[phase] : fallback.items[phase];
+        cleanItems[phase] = list
+          .map((item, idx) => ({
+            id: typeof item?.id === 'string' && item.id ? item.id : `${phase}-${idx}-${Date.now()}`,
+            text: typeof item?.text === 'string' ? item.text : '',
+            done: Boolean(item?.done),
+            date: typeof item?.date === 'string' ? item.date : '',
+            expiry: typeof item?.expiry === 'string' ? item.expiry : '',
+            ruleDays: Number.isFinite(Number(item?.ruleDays)) ? Number(item.ruleDays) : 0,
+            femaleOnly: Boolean(item?.femaleOnly),
+            note: typeof item?.note === 'string' ? item.note : ''
+          }))
+          .filter((item) => item.text.trim().length > 0);
+      });
+
+      return {
+        showFemaleItems: raw.showFemaleItems !== undefined ? Boolean(raw.showFemaleItems) : true,
+        milestones: {
+          apresentacao: typeof raw.milestones?.apresentacao === 'string' ? raw.milestones.apresentacao : '',
+          matricula: typeof raw.milestones?.matricula === 'string' ? raw.milestones.matricula : ''
+        },
+        items: cleanItems,
+        eafMetrics: {
+          corrida: raw.eafMetrics?.corrida !== undefined ? String(raw.eafMetrics.corrida) : '',
+          barra: raw.eafMetrics?.barra !== undefined ? String(raw.eafMetrics.barra) : '',
+          flexao: raw.eafMetrics?.flexao !== undefined ? String(raw.eafMetrics.flexao) : '',
+          abdominal: raw.eafMetrics?.abdominal !== undefined ? String(raw.eafMetrics.abdominal) : ''
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return sanitizeState(saved) || buildDefaultState();
+      } catch {
+        return buildDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('backup-toast');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.className = 'toast';
+        toast.textContent = '';
+      }, 4500);
+    }
+
+    function formatDateBR(isoDate) {
+      if (!isoDate) return '—';
+      const [y, m, d] = isoDate.split('-');
+      if (!y || !m || !d) return isoDate;
+      return `${d}/${m}/${y}`;
+    }
+
+    function diffDaysFromToday(isoDate) {
+      if (!isoDate) return null;
+      const [y, m, d] = isoDate.split('-').map(Number);
+      if (!y || !m || !d) return null;
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const targetUtc = Date.UTC(y, m - 1, d);
+      return Math.round((targetUtc - todayUtc) / 86400000);
+    }
+
+    function renderCountdownCard(key, defaultSub) {
+      const iso = state.milestones[key];
+      const daysEl = document.getElementById(`cd-${key}-days`);
+      const subEl = document.getElementById(`cd-${key}-sub`);
+      const badgeEl = document.getElementById(`cd-${key}-badge`);
+
+      daysEl.className = 'countdown-days';
+      badgeEl.className = 'badge';
+
+      if (!iso) {
+        daysEl.classList.add('neutral');
+        daysEl.textContent = 'Definir data';
+        subEl.textContent = defaultSub;
+        badgeEl.classList.add('badge-info');
+        badgeEl.textContent = 'Sem data';
+        return;
+      }
+
+      const days = diffDaysFromToday(iso);
+      const formatted = formatDateBR(iso);
+
+      if (days > 0) {
+        daysEl.textContent = days === 1 ? '1 dia' : `${days} dias`;
+        if (days <= SOON_DAYS) {
+          daysEl.classList.add('urgent');
+          badgeEl.classList.add('badge-warn');
+          badgeEl.textContent = 'Reta final';
+        } else {
+          badgeEl.classList.add('badge-ok');
+          badgeEl.textContent = 'Programado';
+        }
+        subEl.textContent = `Previsto para ${formatted}`;
+      } else if (days === 0) {
+        daysEl.textContent = 'É hoje!';
+        daysEl.classList.add('urgent');
+        badgeEl.classList.add('badge-warn');
+        badgeEl.textContent = 'Hoje';
+        subEl.textContent = `Data marcada: ${formatted}`;
+      } else {
+        const passed = Math.abs(days);
+        daysEl.textContent = passed === 1 ? 'Há 1 dia' : `Há ${passed} dias`;
+        daysEl.classList.add('expired');
+        badgeEl.classList.add('badge-danger');
+        badgeEl.textContent = 'Data passada';
+        subEl.textContent = `Data registrada: ${formatted}`;
+      }
+    }
+
+    function getDeadlineStatus(item) {
+      if (item.done) {
+        return { kind: 'done', label: 'Concluído', badgeClass: 'badge-ok', rowClass: '', isAlert: false };
+      }
+      const days = diffDaysFromToday(item.expiry);
+      if (days === null) {
+        const ruleLabel = item.ruleDays ? `Regra: ${item.ruleDays}d` : 'Sem validade';
+        return { kind: 'none', label: ruleLabel, badgeClass: 'badge-info', rowClass: '', isAlert: false };
+      }
+      if (days < 0) {
+        return {
+          kind: 'expired',
+          label: `Vencido há ${Math.abs(days)}d`,
+          badgeClass: 'badge-danger',
+          rowClass: 'alert-expired',
+          isAlert: true
+        };
+      }
+      if (days === 0) {
+        return {
+          kind: 'today',
+          label: 'Vence hoje',
+          badgeClass: 'badge-danger',
+          rowClass: 'alert-expired',
+          isAlert: true
+        };
+      }
+      if (days <= SOON_DAYS) {
+        return {
+          kind: 'soon',
+          label: `Vence em ${days}d`,
+          badgeClass: 'badge-warn',
+          rowClass: 'alert-soon',
+          isAlert: true
+        };
+      }
+      return {
+        kind: 'ok',
+        label: `Validade em ${days}d`,
+        badgeClass: 'badge-ok',
+        rowClass: '',
+        isAlert: false
+      };
+    }
+
+    function getVisibleItems(phase) {
+      return state.items[phase].filter((item) => {
+        if (!state.showFemaleItems && item.femaleOnly) return false;
+        return true;
+      });
+    }
+
+    function updateSummaryAndAlerts() {
+      const all = ['saude', 'eaf', 'psico', 'docs'].flatMap((ph) => getVisibleItems(ph));
+      const doneCount = all.filter((i) => i.done).length;
+      const total = all.length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      const alertItems = all
+        .map((item) => ({ item, status: getDeadlineStatus(item) }))
+        .filter(({ status }) => status.isAlert);
+
+      const hasExpiredOrToday = alertItems.some(({ status }) => status.kind === 'expired' || status.kind === 'today');
+
+      document.getElementById('kpi-progress').textContent = `${pct}%`;
+      document.getElementById('kpi-done').textContent = `${doneCount} / ${total}`;
+      document.getElementById('kpi-alerts').textContent = `${alertItems.length}`;
+
+      const phases = [
+        { key: 'saude', label: 'Inspeção de Saúde' },
+        { key: 'eaf', label: 'Exame Físico (EAF)' },
+        { key: 'psico', label: 'Avaliação Psicológica' },
+        { key: 'docs', label: 'Docs, Matrícula & Enxoval' }
+      ];
+      const currentPhase = phases.find((p) => getVisibleItems(p.key).some((i) => !i.done)) || { label: 'Concluído' };
+      document.getElementById('kpi-phase').textContent = currentPhase.label;
+
+      const banner = document.getElementById('alert-banner');
+      if (alertItems.length === 0) {
+        banner.style.display = 'none';
+        banner.className = 'alert-banner';
+        banner.textContent = '';
+      } else {
+        banner.style.display = 'block';
+        banner.className = hasExpiredOrToday ? 'alert-banner danger' : 'alert-banner';
+        const preview = alertItems
+          .slice(0, 3)
+          .map(({ item, status }) => `${item.text} (${status.label})`)
+          .join(' • ');
+        banner.textContent = `Atenção aos prazos (${alertItems.length}): ${preview}`;
+      }
+    }
+
+    function renderPhaseList(phase) {
+      const container = document.getElementById(`list-${phase}`);
+      container.innerHTML = '';
+
+      state.items[phase].forEach((item) => {
+        if (!state.showFemaleItems && item.femaleOnly) return;
+
+        const st = getDeadlineStatus(item);
+        const row = document.createElement('div');
+        row.className = `item-row ${st.rowClass}`;
+
+        const left = document.createElement('div');
+        left.className = 'item-left';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = item.done;
+        cb.addEventListener('change', () => {
+          item.done = cb.checked;
+          saveState();
+          renderPhaseList(phase);
+        });
+
+        const bodyWrap = document.createElement('div');
+        bodyWrap.style.flex = '1';
+
+        const title = document.createElement('div');
+        title.className = 'item-title';
+        title.textContent = item.text;
+        if (item.done) {
+          title.style.textDecoration = 'line-through';
+          title.style.color = '#94a3b8';
+        }
+
+        bodyWrap.appendChild(title);
+
+        if (item.note) {
+          const noteEl = document.createElement('div');
+          noteEl.className = 'item-note';
+          noteEl.textContent = item.note;
+          bodyWrap.appendChild(noteEl);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'item-meta';
+        const ruleTxt = item.ruleDays ? ` | Regra automática: +${item.ruleDays}d` : '';
+        meta.textContent = `Data: ${formatDateBR(item.date)} | Validade/Prazo: ${formatDateBR(item.expiry)}${ruleTxt}`;
+        bodyWrap.appendChild(meta);
+
+        const edits = document.createElement('div');
+        edits.className = 'item-dates-edit';
+
+        const lblDate = document.createElement('label');
+        lblDate.textContent = 'Data realização/emissão';
+        const inpDate = document.createElement('input');
+        inpDate.type = 'date';
+        inpDate.value = item.date || '';
+
+        const lblExp = document.createElement('label');
+        lblExp.textContent = 'Validade / Prazo';
+        const inpExp = document.createElement('input');
+        inpExp.type = 'date';
+        inpExp.value = item.expiry || '';
+
+        inpDate.addEventListener('change', () => {
+          item.date = inpDate.value;
+          if (item.date && item.ruleDays > 0) {
+            const calculated = addDaysISO(item.date, item.ruleDays);
+            item.expiry = calculated;
+            inpExp.value = calculated;
+          }
+          saveState();
+          renderPhaseList(phase);
+        });
+
+        inpExp.addEventListener('change', () => {
+          item.expiry = inpExp.value;
+          saveState();
+          renderPhaseList(phase);
+        });
+
+        lblDate.appendChild(inpDate);
+        lblExp.appendChild(inpExp);
+        edits.appendChild(lblDate);
+        edits.appendChild(lblExp);
+        bodyWrap.appendChild(edits);
+
+        left.appendChild(cb);
+        left.appendChild(bodyWrap);
+
+        const right = document.createElement('div');
+        right.className = 'item-right';
+
+        const badge = document.createElement('span');
+        badge.className = `badge ${st.badgeClass}`;
+        badge.textContent = st.label;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-delete';
+        delBtn.textContent = 'Remover';
+        delBtn.addEventListener('click', () => {
+          const realIdx = state.items[phase].findIndex((x) => x.id === item.id);
+          if (realIdx > -1) {
+            state.items[phase].splice(realIdx, 1);
+            saveState();
+            renderPhaseList(phase);
+          }
+        });
+
+        right.appendChild(badge);
+        right.appendChild(delBtn);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        container.appendChild(row);
+      });
+    }
+
+    function populateCatalogSelects() {
+      document.querySelectorAll('.add-form').forEach((form) => {
+        const phase = form.dataset.phase;
+        const select = form.querySelector('.catalog-select');
+        const textInput = form.querySelector('.input-text');
+        const ruleSelect = form.querySelector('.input-rule');
+        const dateInput = form.querySelector('.input-date');
+        const expiryInput = form.querySelector('.input-expiry');
+
+        if (!select) return;
+        const entries = EDITAL_CATALOG[phase] || [];
+        entries.forEach((entry) => {
+          const opt = document.createElement('option');
+          opt.value = entry.id;
+          opt.textContent = entry.ruleDays ? `${entry.text.slice(0, 48)}... (${entry.ruleDays}d)` : entry.text.slice(0, 52);
+          select.appendChild(opt);
+        });
+
+        select.addEventListener('change', () => {
+          const chosen = entries.find((e) => e.id === select.value);
+          if (!chosen) return;
+          textInput.value = chosen.text;
+          if (ruleSelect && chosen.ruleDays !== undefined) {
+            const hasOption = Array.from(ruleSelect.options).some((o) => Number(o.value) === chosen.ruleDays);
+            if (hasOption) ruleSelect.value = String(chosen.ruleDays);
+          }
+          if (dateInput.value && chosen.ruleDays > 0) {
+            expiryInput.value = addDaysISO(dateInput.value, chosen.ruleDays);
+          }
+        });
+
+        function recomputeFormExpiry() {
+          const days = Number(ruleSelect?.value || 0);
+          if (dateInput.value && days > 0) {
+            expiryInput.value = addDaysISO(dateInput.value, days);
+          }
+        }
+
+        dateInput.addEventListener('change', recomputeFormExpiry);
+        ruleSelect?.addEventListener('change', recomputeFormExpiry);
+      });
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderCountdownCard('apresentacao', 'Ex: 19/01/2027 (08h às 14h) em Campinas-SP');
+      renderCountdownCard('matricula', 'Ex: 20/02/2027 — Solenidade de entrada');
+      updateSummaryAndAlerts();
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('date-apresentacao').value = state.milestones.apresentacao || '';
+      document.getElementById('date-matricula').value = state.milestones.matricula || '';
+
+      const btnFemale = document.getElementById('btn-toggle-female');
+      if (btnFemale) {
+        btnFemale.textContent = state.showFemaleItems ? 'Ocultar' : 'Mostrar';
+        btnFemale.classList.toggle('active', state.showFemaleItems);
+      }
+
+      ['corrida', 'barra', 'flexao', 'abdominal'].forEach((metric) => {
+        document.getElementById(`eaf-${metric}`).value = state.eafMetrics[metric] || '';
+      });
+
+      ['saude', 'eaf', 'psico', 'docs'].forEach(renderPhaseList);
+      renderCountdownCard('apresentacao', 'Ex: 19/01/2027 (08h às 14h) em Campinas-SP');
+      renderCountdownCard('matricula', 'Ex: 20/02/2027 — Solenidade de entrada');
+      updateSummaryAndAlerts();
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        app: 'espcex-2a-etapa-edital',
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().slice(0, 10);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `espcex-2a-etapa-backup-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON exportado com sucesso.', 'success');
+    }
+
+    function handleRestoreFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const candidate = parsed && typeof parsed === 'object' && parsed.data ? parsed.data : parsed;
+          const validated = sanitizeState(candidate);
+          if (!validated) {
+            showToast('Arquivo JSON inválido ou incompatível com o painel.', 'error');
+            return;
+          }
+          state = validated;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          syncInputsFromState();
+          showToast('Dados restaurados com sucesso a partir do JSON.', 'success');
+        } catch {
+          showToast('Não foi possível ler o arquivo JSON selecionado.', 'error');
+        }
+      };
+      reader.onerror = () => showToast('Erro ao carregar o arquivo.', 'error');
+      reader.readAsText(file, 'utf-8');
+    }
+
+    document.getElementById('btn-export-json').addEventListener('click', exportBackupJSON);
+
+    const fileInput = document.getElementById('input-import-json');
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleRestoreFile(file);
+    });
+
+    document.getElementById('btn-reset-edital').addEventListener('click', () => {
+      const fresh = buildDefaultState();
+      fresh.milestones = { ...state.milestones };
+      fresh.eafMetrics = { ...state.eafMetrics };
+      state = fresh;
+      saveState();
+      syncInputsFromState();
+      showToast('Lista padrão do edital restaurada (datas e marcas do EAF mantidas).', 'success');
+    });
+
+    document.getElementById('btn-toggle-female')?.addEventListener('click', () => {
+      state.showFemaleItems = !state.showFemaleItems;
+      saveState();
+      syncInputsFromState();
+    });
+
+    document.getElementById('date-apresentacao').addEventListener('change', (e) => {
+      state.milestones.apresentacao = e.target.value;
+      saveState();
+    });
+
+    document.getElementById('date-matricula').addEventListener('change', (e) => {
+      state.milestones.matricula = e.target.value;
+      saveState();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.add-form').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const textInput = form.querySelector('.input-text');
+        const ruleSelect = form.querySelector('.input-rule');
+        const dateInput = form.querySelector('.input-date');
+        const expiryInput = form.querySelector('.input-expiry');
+        const catalogSelect = form.querySelector('.catalog-select');
+
+        const text = textInput.value.trim();
+        if (!text) return;
+
+        const phase = form.dataset.phase;
+        const ruleDays = Number(ruleSelect?.value || 0);
+        const dateVal = dateInput.value || '';
+        const computedExpiry = expiryInput.value || (dateVal && ruleDays > 0 ? addDaysISO(dateVal, ruleDays) : '');
+
+        const chosenCatalog = (EDITAL_CATALOG[phase] || []).find((c) => c.id === catalogSelect?.value);
+
+        state.items[phase].push({
+          id: `${phase}-${Date.now()}`,
+          text,
+          done: false,
+          date: dateVal,
+          expiry: computedExpiry,
+          ruleDays,
+          femaleOnly: Boolean(chosenCatalog?.femaleOnly),
+          note: chosenCatalog?.note || ''
+        });
+
+        textInput.value = '';
+        dateInput.value = '';
+        expiryInput.value = '';
+        if (catalogSelect) catalogSelect.value = '';
+
+        saveState();
+        renderPhaseList(phase);
+      });
+    });
+
+    ['corrida', 'barra', 'flexao', 'abdominal'].forEach((metric) => {
+      const el = document.getElementById(`eaf-${metric}`);
+      el.addEventListener('input', () => {
+        state.eafMetrics[metric] = el.value;
+        saveState();
+      });
+    });
+
+    populateCatalogSelects();
+    syncInputsFromState();
+  </script>
+</body>
+</html>
