@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Painel de acompanhamento da 2ª etapa do concurso da EsPCEx com contador regressivo, datas, validades, alertas e backup em JSON." />
+  <meta name="description" content="Painel de acompanhamento da 2ª etapa do concurso da EsPCEx com painel de bordo, gráficos por etapa, contador regressivo, datas, validades, alertas e backup em JSON." />
   <title>EsPCEx 2ª Etapa — Exames, Documentos e Enxoval</title>
   <style>
     :root {
@@ -222,6 +222,153 @@
       font-size: 1.35rem;
       margin-top: 0.2rem;
       display: block;
+    }
+
+    .dashboard-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dashboard-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .dashboard-header h2 {
+      font-size: 1.05rem;
+    }
+
+    .dashboard-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stage-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .stage-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.85rem;
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .stage-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .stage-pct {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stage-count {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-chart-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.9rem 1rem;
+    }
+
+    .bar-chart-title {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .bar-columns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      align-items: end;
+      height: 120px;
+      padding-top: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bar-col-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 0.3rem;
+    }
+
+    .bar-value {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bar-pillar {
+      width: 100%;
+      max-width: 56px;
+      min-height: 4px;
+      height: 0%;
+      background: linear-gradient(180deg, #38bdf8 0%, #22c55e 100%);
+      border-radius: 0.35rem 0.35rem 0 0;
+      transition: height 0.25s ease;
+    }
+
+    .bar-labels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.45rem;
+      text-align: center;
+    }
+
+    .bar-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .alert-banner {
@@ -567,6 +714,23 @@
       </div>
     </section>
 
+    <section class="dashboard-box" id="stage-dashboard" aria-label="Painel de bordo por etapa">
+      <div class="dashboard-header">
+        <div>
+          <h2>Painel de Bordo por Etapa</h2>
+          <p class="dashboard-sub">Evolução percentual e quantitativa de cada etapa conforme você conclui os itens.</p>
+        </div>
+      </div>
+
+      <div class="stage-charts-grid" id="stage-cards-grid"></div>
+
+      <div class="bar-chart-panel">
+        <div class="bar-chart-title">Gráfico de Conclusão por Etapa (%)</div>
+        <div class="bar-columns" id="stage-bar-columns"></div>
+        <div class="bar-labels" id="stage-bar-labels"></div>
+      </div>
+    </section>
+
     <div class="alert-banner" id="alert-banner" role="alert"></div>
 
     <div class="tabs" role="tablist">
@@ -720,6 +884,13 @@
   <script>
     const STORAGE_KEY = 'espcex_segunda_etapa_v4';
     const SOON_DAYS = 7;
+
+    const STAGE_META = [
+      { key: 'saude', title: '1. Inspeção de Saúde', short: '1. Saúde' },
+      { key: 'eaf', title: '2. Exame Físico (EAF)', short: '2. EAF' },
+      { key: 'psico', title: '3. Avaliação Psicológica', short: '3. Psico' },
+      { key: 'docs', title: '4. Documentação & Matrícula', short: '4. Docs/Matr.' }
+    ];
 
     const EDITAL_ITEMS = {
       saude: [
@@ -971,6 +1142,77 @@
       });
     }
 
+    function renderStageDashboard() {
+      const cardsGrid = document.getElementById('stage-cards-grid');
+      const barCols = document.getElementById('stage-bar-columns');
+      const barLabels = document.getElementById('stage-bar-labels');
+
+      cardsGrid.innerHTML = '';
+      barCols.innerHTML = '';
+      barLabels.innerHTML = '';
+
+      STAGE_META.forEach((stage) => {
+        const list = (state.items[stage.key] || []).filter((i) => !isFemaleItem(i));
+        const total = list.length;
+        const done = list.filter((i) => i.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        const card = document.createElement('div');
+        card.className = 'stage-card';
+
+        const top = document.createElement('div');
+        top.className = 'stage-top';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'stage-name';
+        nameEl.textContent = stage.title;
+
+        const pctEl = document.createElement('span');
+        pctEl.className = 'stage-pct';
+        pctEl.textContent = `${pct}%`;
+
+        top.appendChild(nameEl);
+        top.appendChild(pctEl);
+
+        const countEl = document.createElement('div');
+        countEl.className = 'stage-count';
+        countEl.textContent = `${done} de ${total} concluídos`;
+
+        const track = document.createElement('div');
+        track.className = 'progress-track';
+
+        const fill = document.createElement('div');
+        fill.className = 'progress-fill';
+        fill.style.width = `${pct}%`;
+
+        track.appendChild(fill);
+        card.appendChild(top);
+        card.appendChild(countEl);
+        card.appendChild(track);
+        cardsGrid.appendChild(card);
+
+        const colWrap = document.createElement('div');
+        colWrap.className = 'bar-col-wrap';
+
+        const valEl = document.createElement('span');
+        valEl.className = 'bar-value';
+        valEl.textContent = `${pct}%`;
+
+        const pillar = document.createElement('div');
+        pillar.className = 'bar-pillar';
+        pillar.style.height = `${pct}%`;
+
+        colWrap.appendChild(valEl);
+        colWrap.appendChild(pillar);
+        barCols.appendChild(colWrap);
+
+        const lblEl = document.createElement('span');
+        lblEl.className = 'bar-label';
+        lblEl.textContent = stage.short;
+        barLabels.appendChild(lblEl);
+      });
+    }
+
     function syncInputsFromState() {
       document.getElementById('date-apresentacao').value = state.milestones.apresentacao || '';
       document.getElementById('date-matricula').value = state.milestones.matricula || '';
@@ -986,6 +1228,7 @@
       ['saude', 'eaf', 'psico', 'docs'].forEach(renderPhaseList);
       renderCountdownCard('apresentacao', 'Escolha a data prevista de apresentação');
       renderCountdownCard('matricula', 'Escolha a data prevista de matrícula');
+      renderStageDashboard();
       updateSummaryAndAlerts();
     }
 
@@ -993,6 +1236,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderCountdownCard('apresentacao', 'Escolha a data prevista de apresentação');
       renderCountdownCard('matricula', 'Escolha a data prevista de matrícula');
+      renderStageDashboard();
       updateSummaryAndAlerts();
     }
 
@@ -1006,307 +1250,4 @@
         .map((item) => ({ item, status: getDeadlineStatus(item) }))
         .filter(({ status }) => status.isAlert);
 
-      const hasExpiredOrToday = alertItems.some(({ status }) => status.kind === 'expired' || status.kind === 'today');
-
-      document.getElementById('kpi-progress').textContent = `${pct}%`;
-      document.getElementById('kpi-done').textContent = `${doneCount} / ${total}`;
-      document.getElementById('kpi-alerts').textContent = `${alertItems.length}`;
-
-      const phases = [
-        { key: 'saude', label: 'Inspeção de Saúde' },
-        { key: 'eaf', label: 'Exame Físico (EAF)' },
-        { key: 'psico', label: 'Avaliação Psicológica' },
-        { key: 'docs', label: 'Matrícula & Docs' }
-      ];
-      const currentPhase = phases.find((p) => state.items[p.key].some((i) => !isFemaleItem(i) && !i.done)) || { label: 'Concluído' };
-      document.getElementById('kpi-phase').textContent = currentPhase.label;
-
-      const banner = document.getElementById('alert-banner');
-      if (alertItems.length === 0) {
-        banner.style.display = 'none';
-        banner.className = 'alert-banner';
-        banner.textContent = '';
-      } else {
-        banner.style.display = 'block';
-        banner.className = hasExpiredOrToday ? 'alert-banner danger' : 'alert-banner';
-        const preview = alertItems
-          .slice(0, 3)
-          .map(({ item, status }) => `${item.text} (${status.label})`)
-          .join(' • ');
-        banner.textContent = `Atenção aos prazos (${alertItems.length}): ${preview}`;
-      }
-    }
-
-    function renderPhaseList(phase) {
-      const container = document.getElementById(`list-${phase}`);
-      container.innerHTML = '';
-
-      getVisibleItems(phase).forEach((item) => {
-        const st = getDeadlineStatus(item);
-
-        const row = document.createElement('div');
-        row.className = `item-row ${st.rowClass}`;
-
-        const left = document.createElement('div');
-        left.className = 'item-left';
-
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = item.done;
-        cb.addEventListener('change', () => {
-          item.done = cb.checked;
-          saveState();
-          renderPhaseList(phase);
-        });
-
-        const bodyWrap = document.createElement('div');
-        bodyWrap.style.flex = '1';
-
-        const title = document.createElement('div');
-        title.className = 'item-title';
-        title.textContent = item.text;
-        if (item.done) {
-          title.style.textDecoration = 'line-through';
-          title.style.color = '#94a3b8';
-        }
-        bodyWrap.appendChild(title);
-
-        if (item.note) {
-          const note = document.createElement('div');
-          note.className = 'item-note';
-          note.textContent = item.note;
-          bodyWrap.appendChild(note);
-        }
-
-        const meta = document.createElement('div');
-        meta.className = 'item-meta';
-        meta.textContent = `Data: ${formatDateBR(item.date)}  |  Validade/Prazo: ${formatDateBR(item.expiry)}${item.ruleDays ? `  |  Auto: +${item.ruleDays}d` : ''}`;
-        bodyWrap.appendChild(meta);
-
-        const edits = document.createElement('div');
-        edits.className = 'item-dates-edit';
-
-        const lblDate = document.createElement('label');
-        lblDate.textContent = 'Data';
-        const inpDate = document.createElement('input');
-        inpDate.type = 'date';
-        inpDate.value = item.date || '';
-
-        const lblExp = document.createElement('label');
-        lblExp.textContent = 'Validade / Prazo';
-        const inpExp = document.createElement('input');
-        inpExp.type = 'date';
-        inpExp.value = item.expiry || '';
-
-        inpDate.addEventListener('change', () => {
-          item.date = inpDate.value;
-          if (item.date && item.ruleDays > 0) {
-            const calc = addDaysISO(item.date, item.ruleDays);
-            item.expiry = calc;
-            inpExp.value = calc;
-          }
-          saveState();
-          renderPhaseList(phase);
-        });
-
-        inpExp.addEventListener('change', () => {
-          item.expiry = inpExp.value;
-          saveState();
-          renderPhaseList(phase);
-        });
-
-        lblDate.appendChild(inpDate);
-        lblExp.appendChild(inpExp);
-
-        edits.appendChild(lblDate);
-        edits.appendChild(lblExp);
-        bodyWrap.appendChild(edits);
-
-        left.appendChild(cb);
-        left.appendChild(bodyWrap);
-
-        const right = document.createElement('div');
-        right.className = 'item-right';
-
-        const badge = document.createElement('span');
-        badge.className = `badge ${st.badgeClass}`;
-        badge.textContent = st.label;
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'btn-delete';
-        delBtn.textContent = 'Remover';
-        delBtn.addEventListener('click', () => {
-          const idx = state.items[phase].findIndex((x) => x.id === item.id);
-          if (idx > -1) {
-            state.items[phase].splice(idx, 1);
-            saveState();
-            renderPhaseList(phase);
-          }
-        });
-
-        right.appendChild(badge);
-        right.appendChild(delBtn);
-
-        row.appendChild(left);
-        row.appendChild(right);
-        container.appendChild(row);
-      });
-    }
-
-    function exportBackupJSON() {
-      const payload = {
-        app: 'espcex-2a-etapa',
-        version: 2,
-        exportedAt: new Date().toISOString(),
-        data: state
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const stamp = new Date().toISOString().slice(0, 10);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `espcex-2a-etapa-backup-${stamp}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON exportado com sucesso.', 'success');
-    }
-
-    function handleRestoreFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || ''));
-          const candidate = parsed && typeof parsed === 'object' && parsed.data ? parsed.data : parsed;
-          const validated = sanitizeState(candidate);
-          if (!validated) {
-            showToast('Arquivo JSON inválido ou incompatível com o painel.', 'error');
-            return;
-          }
-          state = validated;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          syncInputsFromState();
-          showToast('Dados restaurados com sucesso a partir do arquivo JSON.', 'success');
-        } catch {
-          showToast('Não foi possível ler o arquivo JSON selecionado.', 'error');
-        }
-      };
-      reader.onerror = () => {
-        showToast('Erro ao carregar o arquivo.', 'error');
-      };
-      reader.readAsText(file, 'utf-8');
-    }
-
-    document.querySelectorAll('[data-filter-saude]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.saudeFilter = btn.dataset.filterSaude;
-        saveState();
-        syncInputsFromState();
-      });
-    });
-
-    document.getElementById('btn-export-json').addEventListener('click', exportBackupJSON);
-
-    const fileInput = document.getElementById('input-import-json');
-    document.getElementById('btn-import-json').addEventListener('click', () => {
-      fileInput.value = '';
-      fileInput.click();
-    });
-
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      handleRestoreFile(file);
-    });
-
-    document.getElementById('btn-reset-edital').addEventListener('click', () => {
-      const fresh = buildDefaultState();
-      fresh.milestones = { ...state.milestones };
-      fresh.eafMetrics = { ...state.eafMetrics };
-      state = fresh;
-      saveState();
-      syncInputsFromState();
-      showToast('Lista do edital restaurada.', 'success');
-    });
-
-    const inpApresentacao = document.getElementById('date-apresentacao');
-    const inpMatricula = document.getElementById('date-matricula');
-
-    inpApresentacao.addEventListener('change', () => {
-      state.milestones.apresentacao = inpApresentacao.value;
-      saveState();
-    });
-
-    inpMatricula.addEventListener('change', () => {
-      state.milestones.matricula = inpMatricula.value;
-      saveState();
-    });
-
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
-      });
-    });
-
-    document.querySelectorAll('.add-form').forEach((form) => {
-      const ruleSelect = form.querySelector('.input-rule');
-      const dateInput = form.querySelector('.input-date');
-      const expiryInput = form.querySelector('.input-expiry');
-
-      function autoFillExpiry() {
-        const days = Number(ruleSelect?.value || 0);
-        if (dateInput.value && days > 0) {
-          expiryInput.value = addDaysISO(dateInput.value, days);
-        }
-      }
-
-      dateInput.addEventListener('change', autoFillExpiry);
-      ruleSelect?.addEventListener('change', autoFillExpiry);
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const textInput = form.querySelector('.input-text');
-        const text = textInput.value.trim();
-        if (!text) return;
-
-        const phase = form.dataset.phase;
-        const ruleDays = Number(ruleSelect?.value || 0);
-        const dateVal = dateInput.value || '';
-        const expiryVal = expiryInput.value || (dateVal && ruleDays > 0 ? addDaysISO(dateVal, ruleDays) : '');
-
-        state.items[phase].push({
-          id: `${phase}-${Date.now()}`,
-          text,
-          done: false,
-          date: dateVal,
-          expiry: expiryVal,
-          ruleDays,
-          note: ''
-        });
-
-        textInput.value = '';
-        dateInput.value = '';
-        expiryInput.value = '';
-
-        saveState();
-        renderPhaseList(phase);
-      });
-    });
-
-    ['corrida', 'barra', 'flexao', 'abdominal'].forEach((metric) => {
-      const el = document.getElementById(`eaf-${metric}`);
-      el.addEventListener('input', () => {
-        state.eafMetrics[metric] = el.value;
-        saveState();
-      });
-    });
-
-    syncInputsFromState();
-  </script>
-</body>
-</html>
+      const hasExpiredOrToday = alertItems.some(({ status }) => status.kind === 'expired' || status.kind === '
