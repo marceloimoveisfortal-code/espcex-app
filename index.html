@@ -1,125 +1,361 @@
-html
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#121712" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="EsPCEx 2ª Etapa" />
-  <meta name="application-name" content="EsPCEx 2ª Etapa" />
-  <meta name="description" content="App PWA de acompanhamento da 2ª Etapa do Concurso de Admissão EsPCEx 2026/27 (Edital Nº 01/26)." />
-  <link id="pwa-manifest-link" rel="manifest" href="" />
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
-  <title>EsPCEx 2026/27 — App 2ª Etapa</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            olive: {
-              50: '#f4f6f0',
-              100: '#e5eadc',
-              200: '#cdd7bd',
-              300: '#aebd95',
-              400: '#8ea26e',
-              500: '#6f854f',
-              600: '#55683c',
-              700: '#425130',
-              800: '#364229',
-              900: '#2d3723',
-              950: '#161c11',
-            },
-            tactical: {
-              bg: '#0f130f',
-              card: '#171d17',
-              cardHover: '#1e261e',
-              border: '#2c382c',
-              gold: '#eab308',
-              amber: '#f59e0b',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Painel de acompanhamento da 2ª etapa do concurso da EsPCEx: Inspeção de Saúde, EAF, Avaliação Psicológica e Matrícula." />
+  <title>EsPCEx 2ª Etapa — Acompanhamento Pós-Convocação</title>
   <style>
-    /* Estilização personalizada complementar para barra de rolagem, safe-areas mobile e transições */
-    html, body {
-      overscroll-behavior-y: contain;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #052e16;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
     }
-    ::-webkit-scrollbar-track {
-      background: rgba(20, 26, 20, 0.4);
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #425130;
-      border-radius: 9999px;
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .kpi span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .kpi strong {
+      font-size: 1.4rem;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .panel {
       display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .panel.active { display: block; }
+
+    .panel h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
     }
-    .bottom-nav-active {
-      color: #eab308;
+
+    .panel-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
     }
-    .bottom-nav-active .nav-icon-wrap {
-      background: linear-gradient(135deg, #425130 0%, #2d3723 100%);
-      border-color: #eab308;
-      color: #fef08a;
-      transform: translateY(-2px);
+
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      margin-bottom: 0.65rem;
     }
-    .safe-pt {
-      padding-top: max(0.75rem, env(safe-area-inset-top));
+
+    .item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
     }
-    .safe-pb {
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+
+    .item-left input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
-    .pulse-dot {
-      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
     }
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(234, 179, 8, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+
+    .item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.35rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: rgba(34, 197, 94, 0.15); color: var(--accent); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .add-form input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: none;
+      border-radius: 0.5rem;
+      padding: 0.6rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .eaf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .eaf-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.9rem;
+    }
+
+    .eaf-card label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .eaf-card input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      padding: 0.45rem 0.6rem;
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-900 dark:bg-tactical-bg dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-amber-500 selection:text-slate-950 overflow-x-hidden">
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">EsPCEx • 2ª Etapa</div>
+      <span class="status-pill" id="overall-status">Convocado — Em andamento</span>
+    </div>
+  </header>
 
-  <!-- Toast / Notificação Flutuante (Acima da Bottom Nav no Mobile) -->
-  <div id="toast-container" class="fixed bottom-24 md:bottom-6 right-4 left-4 sm:left-auto sm:right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <main>
+    <section class="summary-grid">
+      <div class="kpi">
+        <span>Progresso Geral</span>
+        <strong id="kpi-progress">0%</strong>
+      </div>
+      <div class="kpi">
+        <span>Itens Concluídos</span>
+        <strong id="kpi-done">0 / 0</strong>
+      </div>
+      <div class="kpi">
+        <span>Fase Atual</span>
+        <strong id="kpi-phase">Saúde & Exames</strong>
+      </div>
+    </section>
 
-  <!-- Modal de Instalação PWA (Android & iOS) -->
-  <div id="install-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-    <div class="bg-white dark:bg-tactical-card border-t sm:border border-slate-300 dark:border-tactical-border rounded-t-3xl sm:rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-olive-800 border border-amber-500/60 flex items-center justify-center text-amber-400 font-bold">
-            📲
-          </div>
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Instalar App no Celular</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Acesso rápido na tela inicial e uso offline</p>
-          </div>
-        </d
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="saude">1. Inspeção de Saúde</button>
+      <button class="tab-btn" data-tab="eaf">2. Exame Físico (EAF)</button>
+      <button class="tab-btn" data-tab="psico">3. Avaliação Psicológica</button>
+      <button class="tab-btn" data-tab="docs">4. Documentação & Matrícula</button>
+    </div>
+
+    <section class="panel active" id="panel-saude">
+      <h2>Inspeção de Saúde (IS)</h2>
+      <p class="panel-desc">Acompanhe exames exigidos no edital, validades e documentos de apresentação.</p>
+      <div id="list-saude"></div>
+      <form class="add-form" data-phase="saude">
+        <input type="text" placeholder="Adicionar exame, consulta ou observação de validade..." required />
+        <button class="btn-primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-eaf">
+      <h2>Exame de Aptidão Física (EAF)</h2>
+      <p class="panel-desc">Registre seu desempenho atual nos testes para acompanhar a prontidão até a apresentação.</p>
+      <div class="eaf-grid">
+        <div class="eaf-card">
+          <label for="eaf-corrida">Corrida 12 min (metros)</label>
+          <input type="number" id="eaf-corrida" placeholder="Ex: 2500" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-barra">Barra fixa (repetições)</label>
+          <input type="number" id="eaf-barra" placeholder="Ex: 6" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-flexao">Flexão de braços (repetições)</label>
+          <input type="number" id="eaf-flexao" placeholder="Ex: 30" />
+        </div>
+        <div class="eaf-card">
+          <label for="eaf-abdominal">Abdominal supra (repetições)</label>
+          <input type="number" id="eaf-abdominal" placeholder="Ex: 40" />
+        </div>
+      </div>
+      <div id="list-eaf" style="margin-top: 1rem;"></div>
+      <form class="add-form" data-phase="eaf">
+        <input type="text" placeholder="Adicionar meta de treino ou logística do EAF..." required />
+        <button class="btn-primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-psico">
+      <h2>Avaliação Psicológica</h2>
+      <p class="panel-desc">Organize orientações, descanso, documentos e preparo para as etapas psicológicas.</p>
+      <div id="list-psico"></div>
+      <form class="add-form" data-phase="psico">
+        <input type="text" placeholder="Adicionar tarefa ou lembrete da Avaliação Psicológica..." required />
+        <button class="btn-primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="panel" id="panel-docs">
+      <h2>Comprovação de Requisitos e Matrícula</h2>
+      <p class="panel-desc">Controle certidões, histórico/conclusão do ensino médio, situação militar e deslocamento.</p>
+      <div id="list-docs"></div>
+      <form class="add-form" data-phase="docs">
+        <input type="text" placeholder="Adicionar documento, certidão ou passo da matrícula..." required />
+        <button class="btn-primary" type="submit">Adicionar</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'espcex_segunda_etapa_v1';
+
+    const defaultState = {
+      items: {
+        saude: [
+          { id: 's1', text: 'Conferir lista completa de exames e prazos de validade no Edital', done: false, tag: 'Edital' },
+          { id: 's2', text: 'Separar documento de identificação, caderneta de vacinação e autorização', done: false, tag: 'Obrigatório' },
+          { id: 's3', text: 'Agendar exames com janela curta de validade perto da apresentação', done: false, tag: 'Prazo' }
+        ],
+        eaf: [
+          { id: 'e1', text: 'Simular sequência dos dias de prova do EAF com descanso adequado', done: false, tag: 'Treino' },
+          { id: 'e2', text: 'Separar traje esportivo e calçado testado para o teste físico', done: false, tag: 'Logística' }
+        ],
+        psico: [
+          { id: 'p1', text: 'Revisar regras e orientações da Avaliação Psicológica no edital', done: false, tag: 'Edital' },
+          { id: 'p2', text: 'Ajustar rotina de sono e descanso antes da apresentação em Campinas-SP', done: false, tag: 'Prontidão' }
+        ],
+        docs: [
+          { id: 'd1', text: 'Reunir comprovante de conclusão do Ensino Médio e histórico escolar', done: false, tag: 'Matrícula' },
+          { id: 'd2', text: 'Conferir certidões e requisitos exigidos para matrícula no edital', done: false, tag: 'Documentação' },
+          { id: 'd3', text
