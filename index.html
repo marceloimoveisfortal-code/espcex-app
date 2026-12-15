@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Painel de acompanhamento da 2ª etapa do concurso da EsPCEx com contador regressivo, datas, validades, alertas e backup em JSON." />
-  <title>EsPCEx 2ª Etapa — Backup JSON, Contadores e Prazos</title>
+  <meta name="description" content="Painel automatizado da 2ª etapa do concurso da EsPCEx: exames com validade automática pelo edital, documentação, EAF, psicólogo e matrícula." />
+  <title>EsPCEx 2ª Etapa — Automação de Exames, Prazos e Documentos</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -40,7 +40,7 @@
     }
 
     .header-inner {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -88,7 +88,6 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s, background-color 0.2s;
     }
 
     .btn-secondary:hover {
@@ -97,7 +96,7 @@
     }
 
     main {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 3rem;
     }
@@ -277,15 +276,47 @@
 
     .panel.active { display: block; }
 
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
     .panel h2 {
       font-size: 1.1rem;
-      margin-bottom: 0.4rem;
     }
 
     .panel-desc {
       color: var(--muted);
       font-size: 0.9rem;
       margin-bottom: 1rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 600;
     }
 
     .item-row {
@@ -324,10 +355,16 @@
       font-size: 0.95rem;
     }
 
-    .item-meta {
+    .item-note {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: #cbd5e1;
       margin-top: 0.2rem;
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
@@ -336,12 +373,13 @@
     .item-dates-edit {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.55rem;
       margin-top: 0.5rem;
+      align-items: end;
     }
 
     .item-dates-edit label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
       display: flex;
       flex-direction: column;
@@ -353,7 +391,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 0.35rem;
-      padding: 0.25rem 0.4rem;
+      padding: 0.28rem 0.45rem;
       font-size: 0.78rem;
     }
 
@@ -365,7 +403,7 @@
     }
 
     .badge {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       padding: 0.22rem 0.55rem;
       border-radius: 0.35rem;
       font-weight: 600;
@@ -394,12 +432,19 @@
 
     .add-form {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
+      grid-template-columns: 1.6fr 1.2fr 1fr 1fr 1fr auto;
       gap: 0.5rem;
       margin-top: 1rem;
+      align-items: end;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 900px) {
+      .add-form {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
       .add-form {
         grid-template-columns: 1fr;
       }
@@ -411,8 +456,9 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 0.5rem;
-      padding: 0.6rem 0.7rem;
-      font-size: 0.88rem;
+      padding: 0.58rem 0.65rem;
+      font-size: 0.85rem;
+      width: 100%;
     }
 
     .form-field {
@@ -422,7 +468,7 @@
     }
 
     .form-field span {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
@@ -431,10 +477,10 @@
       color: var(--accent-dark);
       border: none;
       border-radius: 0.5rem;
-      padding: 0.65rem 1rem;
+      padding: 0.62rem 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      align-self: end;
+      white-space: nowrap;
     }
 
     .eaf-grid {
@@ -472,11 +518,12 @@
     <div class="header-inner">
       <div class="header-left">
         <div class="brand">EsPCEx • 2ª Etapa</div>
-        <span class="status-pill" id="overall-status">Convocado — Em andamento</span>
+        <span class="status-pill" id="overall-status">Convocado — Edital Automatizado</span>
       </div>
-      <div class="backup-actions" aria-label="Ações de backup">
+      <div class="backup-actions" aria-label="Ações de backup e restauração">
         <button type="button" class="btn-secondary" id="btn-export-json">Exportar JSON</button>
         <button type="button" class="btn-secondary" id="btn-import-json">Restaurar JSON</button>
+        <button type="button" class="btn-secondary" id="btn-reset-edital">Restaurar Lista do Edital</button>
         <input type="file" id="input-import-json" accept="application/json,.json" style="display: none;" />
       </div>
     </div>
@@ -491,12 +538,12 @@
           <div>
             <div class="countdown-label">Apresentação (2ª Etapa)</div>
             <div class="countdown-days neutral" id="cd-apresentacao-days">Definir data</div>
-            <div class="countdown-sub" id="cd-apresentacao-sub">Escolha a data prevista de apresentação</div>
+            <div class="countdown-sub" id="cd-apresentacao-sub">Ex: 19/01/2027 (08h às 14h) em Campinas-SP</div>
           </div>
           <span class="badge badge-info" id="cd-apresentacao-badge">Sem data</span>
         </div>
         <div class="countdown-input-wrap">
-          <label for="date-apresentacao">Data de apresentação</label>
+          <label for="date-apresentacao">Data de apresentação (1º dia da 2ª etapa)</label>
           <input type="date" id="date-apresentacao" />
         </div>
       </div>
@@ -506,7 +553,7 @@
           <div>
             <div class="countdown-label">Matrícula na EsPCEx</div>
             <div class="countdown-days neutral" id="cd-matricula-days">Definir data</div>
-            <div class="countdown-sub" id="cd-matricula-sub">Escolha a data prevista de matrícula</div>
+            <div class="countdown-sub" id="cd-matricula-sub">Ex: 20/02/2027 — Solenidade de entrada</div>
           </div>
           <span class="badge badge-info" id="cd-matricula-badge">Sem data</span>
         </div>
@@ -534,601 +581,4 @@
         <span>Fase Atual</span>
         <strong id="kpi-phase">Inspeção de Saúde</strong>
       </div>
-    </section>
-
-    <div class="alert-banner" id="alert-banner" role="alert"></div>
-
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="saude">1. Inspeção de Saúde</button>
-      <button class="tab-btn" data-tab="eaf">2. Exame Físico (EAF)</button>
-      <button class="tab-btn" data-tab="psico">3. Avaliação Psicológica</button>
-      <button class="tab-btn" data-tab="docs">4. Documentação & Matrícula</button>
-    </div>
-
-    <section class="panel active" id="panel-saude">
-      <h2>Inspeção de Saúde (IS)</h2>
-      <p class="panel-desc">Registre a data de realização/coleta e a validade de cada exame ou tarefa para receber alertas antes de vencer.</p>
-      <div id="list-saude"></div>
-      <form class="add-form" data-phase="saude">
-        <div class="form-field">
-          <span>Exame ou tarefa</span>
-          <input type="text" placeholder="Ex: Hemograma / Raio-X / ECG" required />
-        </div>
-        <div class="form-field">
-          <span>Data realização</span>
-          <input type="date" class="input-date" />
-        </div>
-        <div class="form-field">
-          <span>Validade / Prazo</span>
-          <input type="date" class="input-expiry" />
-        </div>
-        <button class="btn-primary" type="submit">Adicionar</button>
-      </form>
-    </section>
-
-    <section class="panel" id="panel-eaf">
-      <h2>Exame de Aptidão Física (EAF)</h2>
-      <p class="panel-desc">Acompanhe suas marcas nos testes e os prazos de preparação e apresentação.</p>
-      <div class="eaf-grid">
-        <div class="eaf-card">
-          <label for="eaf-corrida">Corrida 12 min (metros)</label>
-          <input type="number" id="eaf-corrida" placeholder="Ex: 2500" />
-        </div>
-        <div class="eaf-card">
-          <label for="eaf-barra">Barra fixa (repetições)</label>
-          <input type="number" id="eaf-barra" placeholder="Ex: 6" />
-        </div>
-        <div class="eaf-card">
-          <label for="eaf-flexao">Flexão de braços (repetições)</label>
-          <input type="number" id="eaf-flexao" placeholder="Ex: 30" />
-        </div>
-        <div class="eaf-card">
-          <label for="eaf-abdominal">Abdominal supra (repetições)</label>
-          <input type="number" id="eaf-abdominal" placeholder="Ex: 40" />
-        </div>
-      </div>
-      <div id="list-eaf" style="margin-top: 1rem;"></div>
-      <form class="add-form" data-phase="eaf">
-        <div class="form-field">
-          <span>Meta ou tarefa do EAF</span>
-          <input type="text" placeholder="Ex: Simulado completo da barra e corrida" required />
-        </div>
-        <div class="form-field">
-          <span>Data referência</span>
-          <input type="date" class="input-date" />
-        </div>
-        <div class="form-field">
-          <span>Prazo limite</span>
-          <input type="date" class="input-expiry" />
-        </div>
-        <button class="btn-primary" type="submit">Adicionar</button>
-      </form>
-    </section>
-
-    <section class="panel" id="panel-psico">
-      <h2>Avaliação Psicológica</h2>
-      <p class="panel-desc">Controle datas de convocação, orientações e prazos de preparo.</p>
-      <div id="list-psico"></div>
-      <form class="add-form" data-phase="psico">
-        <div class="form-field">
-          <span>Tarefa ou etapa psicológica</span>
-          <input type="text" placeholder="Ex: Revisar edital e preparar documentos" required />
-        </div>
-        <div class="form-field">
-          <span>Data referência</span>
-          <input type="date" class="input-date" />
-        </div>
-        <div class="form-field">
-          <span>Prazo limite</span>
-          <input type="date" class="input-expiry" />
-        </div>
-        <button class="btn-primary" type="submit">Adicionar</button>
-      </form>
-    </section>
-
-    <section class="panel" id="panel-docs">
-      <h2>Comprovação de Requisitos e Matrícula</h2>
-      <p class="panel-desc">Monitore emissão de certidões, prazos de entrega e validade documental.</p>
-      <div id="list-docs"></div>
-      <form class="add-form" data-phase="docs">
-        <div class="form-field">
-          <span>Documento ou providência</span>
-          <input type="text" placeholder="Ex: Certidão de quitação eleitoral / Histórico" required />
-        </div>
-        <div class="form-field">
-          <span>Data emissão</span>
-          <input type="date" class="input-date" />
-        </div>
-        <div class="form-field">
-          <span>Validade / Prazo</span>
-          <input type="date" class="input-expiry" />
-        </div>
-        <button class="btn-primary" type="submit">Adicionar</button>
-      </form>
-    </section>
-  </main>
-
-  <script>
-    const STORAGE_KEY = 'espcex_segunda_etapa_v3';
-    const SOON_DAYS = 7;
-
-    const defaultState = {
-      milestones: {
-        apresentacao: '',
-        matricula: ''
-      },
-      items: {
-        saude: [
-          { id: 's1', text: 'Conferir lista completa de exames e prazos de validade no Edital', done: false, date: '', expiry: '' },
-          { id: 's2', text: 'Separar documento de identificação, caderneta de vacinação e autorização', done: false, date: '', expiry: '' },
-          { id: 's3', text: 'Agendar exames laboratoriais e de imagem respeitando a validade', done: false, date: '', expiry: '' }
-        ],
-        eaf: [
-          { id: 'e1', text: 'Simular sequência dos dias de prova do EAF com descanso adequado', done: false, date: '', expiry: '' },
-          { id: 'e2', text: 'Separar traje esportivo e calçado testado para o teste físico', done: false, date: '', expiry: '' }
-        ],
-        psico: [
-          { id: 'p1', text: 'Revisar regras e orientações da Avaliação Psicológica no edital', done: false, date: '', expiry: '' },
-          { id: 'p2', text: 'Ajustar rotina de sono e descanso antes da apresentação em Campinas-SP', done: false, date: '', expiry: '' }
-        ],
-        docs: [
-          { id: 'd1', text: 'Reunir comprovante de conclusão do Ensino Médio e histórico escolar', done: false, date: '', expiry: '' },
-          { id: 'd2', text: 'Emitir certidões e conferir validade para matrícula', done: false, date: '', expiry: '' },
-          { id: 'd3', text: 'Organizar deslocamento e estadia para Campinas (SP)', done: false, date: '', expiry: '' }
-        ]
-      },
-      eafMetrics: {
-        corrida: '',
-        barra: '',
-        flexao: '',
-        abdominal: ''
-      }
-    };
-
-    function sanitizeState(raw) {
-      if (!raw || typeof raw !== 'object' || !raw.items || typeof raw.items !== 'object') {
-        return null;
-      }
-
-      const phases = ['saude', 'eaf', 'psico', 'docs'];
-      const cleanItems = {};
-
-      for (const phase of phases) {
-        const list = Array.isArray(raw.items[phase]) ? raw.items[phase] : structuredClone(defaultState.items[phase]);
-        cleanItems[phase] = list.map((item, idx) => ({
-          id: typeof item?.id === 'string' && item.id ? item.id : `${phase}-${idx}-${Date.now()}`,
-          text: typeof item?.text === 'string' ? item.text : '',
-          done: Boolean(item?.done),
-          date: typeof item?.date === 'string' ? item.date : '',
-          expiry: typeof item?.expiry === 'string' ? item.expiry : ''
-        })).filter((item) => item.text.trim().length > 0);
-      }
-
-      return {
-        milestones: {
-          apresentacao: typeof raw.milestones?.apresentacao === 'string' ? raw.milestones.apresentacao : '',
-          matricula: typeof raw.milestones?.matricula === 'string' ? raw.milestones.matricula : ''
-        },
-        items: cleanItems,
-        eafMetrics: {
-          corrida: raw.eafMetrics?.corrida !== undefined ? String(raw.eafMetrics.corrida) : '',
-          barra: raw.eafMetrics?.barra !== undefined ? String(raw.eafMetrics.barra) : '',
-          flexao: raw.eafMetrics?.flexao !== undefined ? String(raw.eafMetrics.flexao) : '',
-          abdominal: raw.eafMetrics?.abdominal !== undefined ? String(raw.eafMetrics.abdominal) : ''
-        }
-      };
-    }
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return sanitizeState(saved) || structuredClone(defaultState);
-      } catch {
-        return structuredClone(defaultState);
-      }
-    }
-
-    let state = loadState();
-
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('backup-toast');
-      toast.className = `toast ${type}`;
-      toast.textContent = message;
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => {
-        toast.className = 'toast';
-        toast.textContent = '';
-      }, 4500);
-    }
-
-    function formatDateBR(isoDate) {
-      if (!isoDate) return '—';
-      const [y, m, d] = isoDate.split('-');
-      if (!y || !m || !d) return isoDate;
-      return `${d}/${m}/${y}`;
-    }
-
-    function diffDaysFromToday(isoDate) {
-      if (!isoDate) return null;
-      const [y, m, d] = isoDate.split('-').map(Number);
-      if (!y || !m || !d) return null;
-      const now = new Date();
-      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-      const targetUtc = Date.UTC(y, m - 1, d);
-      return Math.round((targetUtc - todayUtc) / 86400000);
-    }
-
-    function renderCountdownCard(key, defaultSub) {
-      const iso = state.milestones[key];
-      const daysEl = document.getElementById(`cd-${key}-days`);
-      const subEl = document.getElementById(`cd-${key}-sub`);
-      const badgeEl = document.getElementById(`cd-${key}-badge`);
-
-      daysEl.className = 'countdown-days';
-      badgeEl.className = 'badge';
-
-      if (!iso) {
-        daysEl.classList.add('neutral');
-        daysEl.textContent = 'Definir data';
-        subEl.textContent = defaultSub;
-        badgeEl.classList.add('badge-info');
-        badgeEl.textContent = 'Sem data';
-        return;
-      }
-
-      const days = diffDaysFromToday(iso);
-      const formatted = formatDateBR(iso);
-
-      if (days > 0) {
-        daysEl.textContent = days === 1 ? '1 dia' : `${days} dias`;
-        if (days <= SOON_DAYS) {
-          daysEl.classList.add('urgent');
-          badgeEl.classList.add('badge-warn');
-          badgeEl.textContent = 'Reta final';
-        } else {
-          badgeEl.classList.add('badge-ok');
-          badgeEl.textContent = 'Programado';
-        }
-        subEl.textContent = `Previsto para ${formatted}`;
-      } else if (days === 0) {
-        daysEl.textContent = 'É hoje!';
-        daysEl.classList.add('urgent');
-        badgeEl.classList.add('badge-warn');
-        badgeEl.textContent = 'Hoje';
-        subEl.textContent = `Data marcada: ${formatted}`;
-      } else {
-        const passed = Math.abs(days);
-        daysEl.textContent = passed === 1 ? 'Há 1 dia' : `Há ${passed} dias`;
-        daysEl.classList.add('expired');
-        badgeEl.classList.add('badge-danger');
-        badgeEl.textContent = 'Data passada';
-        subEl.textContent = `Data registrada: ${formatted}`;
-      }
-    }
-
-    function getDeadlineStatus(item) {
-      if (item.done) {
-        return { kind: 'done', label: 'Concluído', badgeClass: 'badge-ok', rowClass: '', isAlert: false };
-      }
-      const days = diffDaysFromToday(item.expiry);
-      if (days === null) {
-        return { kind: 'none', label: 'Sem validade', badgeClass: 'badge-info', rowClass: '', isAlert: false };
-      }
-      if (days < 0) {
-        return {
-          kind: 'expired',
-          label: `Vencido há ${Math.abs(days)}d`,
-          badgeClass: 'badge-danger',
-          rowClass: 'alert-expired',
-          isAlert: true
-        };
-      }
-      if (days === 0) {
-        return {
-          kind: 'today',
-          label: 'Vence hoje',
-          badgeClass: 'badge-danger',
-          rowClass: 'alert-expired',
-          isAlert: true
-        };
-      }
-      if (days <= SOON_DAYS) {
-        return {
-          kind: 'soon',
-          label: `Vence em ${days}d`,
-          badgeClass: 'badge-warn',
-          rowClass: 'alert-soon',
-          isAlert: true
-        };
-      }
-      return {
-        kind: 'ok',
-        label: `Validade em ${days}d`,
-        badgeClass: 'badge-ok',
-        rowClass: '',
-        isAlert: false
-      };
-    }
-
-    function syncInputsFromState() {
-      document.getElementById('date-apresentacao').value = state.milestones.apresentacao || '';
-      document.getElementById('date-matricula').value = state.milestones.matricula || '';
-
-      ['corrida', 'barra', 'flexao', 'abdominal'].forEach((metric) => {
-        document.getElementById(`eaf-${metric}`).value = state.eafMetrics[metric] || '';
-      });
-
-      ['saude', 'eaf', 'psico', 'docs'].forEach(renderPhaseList);
-      renderCountdownCard('apresentacao', 'Escolha a data prevista de apresentação');
-      renderCountdownCard('matricula', 'Escolha a data prevista de matrícula');
-      updateSummaryAndAlerts();
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderCountdownCard('apresentacao', 'Escolha a data prevista de apresentação');
-      renderCountdownCard('matricula', 'Escolha a data prevista de matrícula');
-      updateSummaryAndAlerts();
-    }
-
-    function updateSummaryAndAlerts() {
-      const all = Object.values(state.items).flat();
-      const doneCount = all.filter((i) => i.done).length;
-      const total = all.length;
-      const pct = total ? Math.round((doneCount / total) * 100) : 0;
-
-      const alertItems = all
-        .map((item) => ({ item, status: getDeadlineStatus(item) }))
-        .filter(({ status }) => status.isAlert);
-
-      const hasExpiredOrToday = alertItems.some(({ status }) => status.kind === 'expired' || status.kind === 'today');
-
-      document.getElementById('kpi-progress').textContent = `${pct}%`;
-      document.getElementById('kpi-done').textContent = `${doneCount} / ${total}`;
-      document.getElementById('kpi-alerts').textContent = `${alertItems.length}`;
-
-      const phases = [
-        { key: 'saude', label: 'Inspeção de Saúde' },
-        { key: 'eaf', label: 'Exame Físico (EAF)' },
-        { key: 'psico', label: 'Avaliação Psicológica' },
-        { key: 'docs', label: 'Matrícula & Docs' }
-      ];
-      const currentPhase = phases.find((p) => state.items[p.key].some((i) => !i.done)) || { label: 'Concluído' };
-      document.getElementById('kpi-phase').textContent = currentPhase.label;
-
-      const banner = document.getElementById('alert-banner');
-      if (alertItems.length === 0) {
-        banner.style.display = 'none';
-        banner.className = 'alert-banner';
-        banner.textContent = '';
-      } else {
-        banner.style.display = 'block';
-        banner.className = hasExpiredOrToday ? 'alert-banner danger' : 'alert-banner';
-        const preview = alertItems
-          .slice(0, 3)
-          .map(({ item, status }) => `${item.text} (${status.label})`)
-          .join(' • ');
-        banner.textContent = `Atenção aos prazos (${alertItems.length}): ${preview}`;
-      }
-    }
-
-    function renderPhaseList(phase) {
-      const container = document.getElementById(`list-${phase}`);
-      container.innerHTML = '';
-
-      state.items[phase].forEach((item, idx) => {
-        const st = getDeadlineStatus(item);
-
-        const row = document.createElement('div');
-        row.className = `item-row ${st.rowClass}`;
-
-        const left = document.createElement('div');
-        left.className = 'item-left';
-
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.checked = item.done;
-        cb.addEventListener('change', () => {
-          item.done = cb.checked;
-          saveState();
-          renderPhaseList(phase);
-        });
-
-        const bodyWrap = document.createElement('div');
-        bodyWrap.style.flex = '1';
-
-        const title = document.createElement('div');
-        title.className = 'item-title';
-        title.textContent = item.text;
-        if (item.done) {
-          title.style.textDecoration = 'line-through';
-          title.style.color = '#94a3b8';
-        }
-
-        const meta = document.createElement('div');
-        meta.className = 'item-meta';
-        meta.textContent = `Data: ${formatDateBR(item.date)}  |  Validade/Prazo: ${formatDateBR(item.expiry)}`;
-
-        const edits = document.createElement('div');
-        edits.className = 'item-dates-edit';
-
-        const lblDate = document.createElement('label');
-        lblDate.textContent = 'Data';
-        const inpDate = document.createElement('input');
-        inpDate.type = 'date';
-        inpDate.value = item.date || '';
-        inpDate.addEventListener('change', () => {
-          item.date = inpDate.value;
-          saveState();
-          renderPhaseList(phase);
-        });
-        lblDate.appendChild(inpDate);
-
-        const lblExp = document.createElement('label');
-        lblExp.textContent = 'Validade / Prazo';
-        const inpExp = document.createElement('input');
-        inpExp.type = 'date';
-        inpExp.value = item.expiry || '';
-        inpExp.addEventListener('change', () => {
-          item.expiry = inpExp.value;
-          saveState();
-          renderPhaseList(phase);
-        });
-        lblExp.appendChild(inpExp);
-
-        edits.appendChild(lblDate);
-        edits.appendChild(lblExp);
-
-        bodyWrap.appendChild(title);
-        bodyWrap.appendChild(meta);
-        bodyWrap.appendChild(edits);
-
-        left.appendChild(cb);
-        left.appendChild(bodyWrap);
-
-        const right = document.createElement('div');
-        right.className = 'item-right';
-
-        const badge = document.createElement('span');
-        badge.className = `badge ${st.badgeClass}`;
-        badge.textContent = st.label;
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'btn-delete';
-        delBtn.textContent = 'Remover';
-        delBtn.addEventListener('click', () => {
-          state.items[phase].splice(idx, 1);
-          saveState();
-          renderPhaseList(phase);
-        });
-
-        right.appendChild(badge);
-        right.appendChild(delBtn);
-
-        row.appendChild(left);
-        row.appendChild(right);
-        container.appendChild(row);
-      });
-    }
-
-    function exportBackupJSON() {
-      const payload = {
-        app: 'espcex-2a-etapa',
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        data: state
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const stamp = new Date().toISOString().slice(0, 10);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `espcex-2a-etapa-backup-${stamp}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON exportado com sucesso.', 'success');
-    }
-
-    function handleRestoreFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || ''));
-          const candidate = parsed && typeof parsed === 'object' && parsed.data ? parsed.data : parsed;
-          const validated = sanitizeState(candidate);
-          if (!validated) {
-            showToast('Arquivo JSON inválido ou incompatível com o painel.', 'error');
-            return;
-          }
-          state = validated;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          syncInputsFromState();
-          showToast('Dados restaurados com sucesso a partir do arquivo JSON.', 'success');
-        } catch {
-          showToast('Não foi possível ler o arquivo JSON selecionado.', 'error');
-        }
-      };
-      reader.onerror = () => {
-        showToast('Erro ao carregar o arquivo.', 'error');
-      };
-      reader.readAsText(file, 'utf-8');
-    }
-
-    document.getElementById('btn-export-json').addEventListener('click', exportBackupJSON);
-
-    const fileInput = document.getElementById('input-import-json');
-    document.getElementById('btn-import-json').addEventListener('click', () => {
-      fileInput.value = '';
-      fileInput.click();
-    });
-
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      handleRestoreFile(file);
-    });
-
-    const inpApresentacao = document.getElementById('date-apresentacao');
-    const inpMatricula = document.getElementById('date-matricula');
-
-    inpApresentacao.addEventListener('change', () => {
-      state.milestones.apresentacao = inpApresentacao.value;
-      saveState();
-    });
-
-    inpMatricula.addEventListener('change', () => {
-      state.milestones.matricula = inpMatricula.value;
-      saveState();
-    });
-
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
-      });
-    });
-
-    document.querySelectorAll('.add-form').forEach((form) => {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const textInput = form.querySelector('input[type="text"]');
-        const dateInput = form.querySelector('.input-date');
-        const expiryInput = form.querySelector('.input-expiry');
-        const text = textInput.value.trim();
-        if (!text) return;
-
-        const phase = form.dataset.phase;
-        state.items[phase].push({
-          id: `${phase}-${Date.now()}`,
-          text,
-          done: false,
-          date: dateInput.value || '',
-          expiry: expiryInput.value || ''
-        });
-
-        textInput.value = '';
-        dateInput.value = '';
-        expiryInput.value = '';
-
-        saveState();
-        renderPhaseList(phase);
-      });
-    });
-
-    ['corrida', 'barra', 'flexao', 'abdominal'].forEach((metric) => {
-      const el = document.getElementById(`eaf-${metric}`);
-      el.addEventListener('input', () => {
-        state.eafMetrics[metric] = el.value;
-        saveState();
-      });
-    });
-
-    syncInputsFromState();
-  </script>
-</body>
-</html>
+    </
